@@ -564,7 +564,9 @@
   const showroom = document.querySelector("[data-showroom]");
   function showroomProjects() {
     const all = (window.PROJECTS ?? []).map((project) => (lang === "es" && project.es ? { ...project, ...project.es } : project));
-    return all.sort((a, b) => (a.monitorOrder ?? Infinity) - (b.monitorOrder ?? Infinity));
+    // Solo los que tienen portada horizontal (wide); si ninguno la tiene, todos.
+    const wide = all.filter((project) => project.wide);
+    return (wide.length ? wide : all).sort((a, b) => (a.monitorOrder ?? Infinity) - (b.monitorOrder ?? Infinity));
   }
   // Editor que escribe solo: un objeto con los datos de Jair. Colores como un editor de codigo.
   function typeCode() {
@@ -637,13 +639,14 @@
     const stop = window.startShowroom?.({
       canvas: showroom.querySelector(".showroom-canvas"),
       // En pantallas chicas, las capturas de 720 px: pesan la mitad.
-      projects: list.map((p) => ({ image: innerWidth < 760 ? p.image.replace(/\.webp$/, "-720.webp") : p.image, url: p.demo || p.repo, title: p.title })),
+      // La portada horizontal (wide) si existe; si no, la captura.
+      projects: list.map((p) => ({ image: innerWidth < 760 ? (p.wide || p.image).replace(/\.webp$/, "-720.webp") : p.wide || p.image, url: p.demo || p.repo, title: p.title })),
       reducedMotion: reduceMotion.matches
     });
     if (stop) { window.addEventListener("pagehide", () => stop(), { once: true }); return; }
     // Sin WebGL: la captura del primer proyecto, quieta, delante del nombre.
     const image = element("img", "showroom-fallback");
-    image.src = list[0]?.image ?? "";
+    image.src = list[0]?.wide || list[0]?.image || "";
     image.alt = "";
     showroom.querySelector(".showroom-canvas").replaceWith(image);
   }

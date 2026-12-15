@@ -12,6 +12,8 @@
  *   image    Portada horizontal del monitor (16:9, 1600 px y variante -720.webp).
  *   monitorOrder  Orden del monitor de inicio (1, 2, 3...). Sin numero, aparece despues en orden de archivo.
  *   cover    Portada vertical (1100x1204) para las tarjetas, con su version -720. Si falta, se usa image.
+ *   wide     Opcional. Portada horizontal (1600x900, con -720) para la pantalla del monitor del inicio.
+ *            Si falta, el monitor usa image.
  *   alt      Descripcion de la captura para lectores de pantalla.
  *   demo     URL de la demo en vivo. Usa "" si no hay.
  *   repo     URL del repositorio. Usa "" si no hay.
@@ -34,6 +36,7 @@ window.PROJECTS = [
     monitorOrder: 1,
     image: "assets/images/projects/kirei-technology-desktop.webp",
     cover: "assets/images/projects/kirei-technology-cover.webp",
+    wide: "assets/images/projects/kirei-technology-wide.webp",
     alt: "Kirei Technology home page: a purple and a white Pokémon Bluetooth speaker floating over a glowing podium, with their specs and a View product button.",
     demo: "https://kirie-technology-93481.web.app/",
     repo: "https://github.com/JMMM11/KIREITECHNOLOGY",
@@ -52,7 +55,7 @@ window.PROJECTS = [
     title: "GREENOVA",
     kind: "Student company website",
     category: "website",
-    featured: true,
+    featured: false,
     summary: "A bilingual site for GREENOVA, a student company from Escuela Secundaria Pedro Pablo Sánchez in La Chorrera that germinates corn, cucumber and tomato seedlings in an automated chamber and delivers them ready to transplant. It has a video hero, a 3D scene of a growing seedling, a shop with a cart that needs no account, a batch planner and a contact form.",
     role: "Front-end development",
     stack: ["React", "TypeScript", "Vite", "Three.js", "Tailwind CSS", "Motion"],
@@ -75,13 +78,14 @@ window.PROJECTS = [
     title: "Supérate Classes",
     kind: "Student learning portal",
     category: "app",
-    featured: false,
+    featured: true,
     summary: "A campus portal for students of ¡Supérate! Fundación Alberto Motta in Panama. Junior and Freshmen enter their classroom with a key, filter classes by month and topic, open the presentations, track their progress, practice in a workshop and post on a shared wall. Teachers edit texts, dates and announcements from an admin panel.",
     role: "Front-end development",
     stack: ["HTML", "CSS", "JavaScript", "React", "TypeScript", "Tailwind CSS"],
     monitorOrder: 2,
     image: "assets/images/projects/superate-clases-desktop.webp",
     cover: "assets/images/projects/superate-clases-cover.webp",
+    wide: "assets/images/projects/superate-clases-wide.webp",
     alt: "Supérate Classes home page: the headline Supérate Classes over a photo of the foundation's building, with the menu Home, Classes, Resources and About.",
     demo: "https://jmmm11.github.io/Superate-Clases/pages/home.html",
     repo: "https://github.com/JMMM11/Superate-Clases",
@@ -106,6 +110,7 @@ window.PROJECTS = [
     monitorOrder: 3,
     image: "assets/images/projects/fluya-desktop.webp",
     cover: "assets/images/projects/fluya-cover.webp",
+    wide: "assets/images/projects/fluya-wide.webp",
     alt: "FLUYA home page: a rainy street with the headline Your community, informed in time, and a sample flood alert confirmed by three neighbors.",
     demo: "https://jmmm11.github.io/FLUYA/",
     repo: "https://github.com/JMMM11/FLUYA",
@@ -134,6 +139,7 @@ window.PROJECTS = [
     monitorOrder: 4,
     image: "assets/images/projects/la-gran-noche-desktop.webp",
     cover: "assets/images/projects/la-gran-noche-cover.webp",
+    wide: "assets/images/projects/la-gran-noche-wide.webp",
     alt: "Opening screen of the invitation: a brick townhouse covered in wisteria behind an iron gate.",
     demo: "https://jmmm11.github.io/Adriana-Victoria-Pinzon-Jaen/",
     repo: "https://github.com/JMMM11/Adriana-Victoria-Pinzon-Jaen",
@@ -152,7 +158,7 @@ window.PROJECTS = [
     title: "Hydronexis",
     kind: "Informational website",
     category: "website",
-    featured: true,
+    featured: false,
     summary: "Hydronexis empowers families and communities to grow fresh, healthy food through hydroponic technology, while connecting users through a marketplace designed for local exchange and collaboration.",
     role: "Front-end and back-end development",
     stack: ["HTML", "CSS", "JavaScript"],
