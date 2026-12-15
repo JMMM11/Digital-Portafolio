@@ -147,15 +147,18 @@
       media.tabIndex = -1; // El titulo ya es el enlace accesible.
       media.setAttribute("aria-hidden", "true");
     }
-    if (project.image) {
+    // La portada vertical (cover) si existe; si no, la captura (image).
+    const src = project.cover || project.image;
+    if (src) {
+      if (project.cover) media.classList.add("is-cover");
       const image = element("img");
-      image.src = project.image;
+      image.src = src;
       // Version de 720 px (nombre-720.webp) para pantallas chicas.
-      image.srcset = `${project.image.replace(/\.webp$/, "-720.webp")} 720w, ${project.image} 1280w`;
+      image.srcset = `${src.replace(/\.webp$/, "-720.webp")} 720w, ${src} ${project.cover ? 1100 : 1280}w`;
       image.sizes = "(max-width: 860px) calc(100vw - 40px), 55vw";
       image.alt = "";
-      image.width = 1280;
-      image.height = 800;
+      image.width = project.cover ? 1100 : 1280;
+      image.height = project.cover ? 1204 : 800;
       image.loading = "lazy";
       image.decoding = "async";
       media.append(image);
@@ -177,7 +180,8 @@
     const card = element("article", `work-card tone-${index % 3}`);
     card.dataset.category = project.category;
     const panel = element("div", "work-panel");
-    panel.append(element("p", "mono-label", `${String(index + 1).padStart(2, "0")} / ${project.kind}${project.date ? ` · ${project.date.slice(0, 4)}` : ""}`));
+    // Los destacados de projects.html (withCase) van sin numero, tipo ni fecha.
+    if (!withCase) panel.append(element("p", "mono-label", `${String(index + 1).padStart(2, "0")} / ${project.kind}${project.date ? ` · ${project.date.slice(0, 4)}` : ""}`));
     const title = element("h3", "work-name");
     const url = project.demo || project.repo;
     if (url) title.append(externalLink(project.title, url, ""));
@@ -426,7 +430,8 @@
     // Parallax: la imagen es mas alta que su marco y se desplaza mientras el marco cruza la pantalla.
     document.querySelectorAll(".px").forEach((frame) => {
       const image = frame.querySelector("img");
-      if (image) fxStops.push(M.scroll(M.animate(image, { y: ["-9%", "9%"] }, { ease: "linear" }),
+      // Sin margen extra (portada entera en su marco) no hay nada que desplazar.
+      if (image && image.offsetHeight > frame.offsetHeight + 1) fxStops.push(M.scroll(M.animate(image, { y: ["-9%", "9%"] }, { ease: "linear" }),
         { target: frame, offset: ["start end", "end start"] }));
     });
     // Revelado: lo que esta bajo el pliegue entra con un fundido al llegar a la pantalla.

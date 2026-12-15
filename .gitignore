@@ -2,3 +2,6 @@ node_modules/
 .playwright-mcp/
 dist/
 .astro/
+
+# Portadas originales en PNG (la web usa las versiones WebP de public/assets/images/projects/)
+portadas-originales/

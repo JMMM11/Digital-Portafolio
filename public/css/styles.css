@@ -497,9 +497,12 @@ html:not(.js) .nav-link[aria-current="page"] { background: var(--accent); color:
 
 /* Cuadricula de projects.html */
 .project-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); gap: clamp(44px, 5vw, 72px) clamp(20px, 3vw, 32px); }
-.project-grid.is-wide { grid-template-columns: repeat(auto-fill, minmax(min(100%, 460px), 1fr)); }
+/* Tres columnas en escritorio, dos en tablet, una en el celular. */
+.project-grid.is-wide { grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); }
 .tile { display: grid; gap: 20px; align-content: start; }
-.tile-media { aspect-ratio: 4 / 3; border-radius: var(--radius); }
+.tile-media { aspect-ratio: 1100 / 1204; border-radius: var(--radius); } /* la proporcion de las portadas */
+/* Marco con la misma proporcion que la portada: se ve entera, sin el margen del parallax. */
+.tile-media.is-cover img { top: 0; height: 100%; }
 .tile-body { display: grid; gap: 10px; }
 .tile-body > .mono-label { color: var(--accent); }
 .tile-title { font-family: var(--font-display); font-weight: 400; font-size: clamp(2rem, 1.4rem + 1.4vw, 2.75rem); line-height: 1; letter-spacing: -0.02em; }
@@ -795,7 +798,8 @@ html .origami-journey { --oj-ink: #2e5e43; --oj-neutral: #17261c; --oj-logo-edge
   .hero-facts dt, .hero-facts dd { grid-row: auto; }
   .hero-facts dd { padding-bottom: 14px; border-bottom: 1px solid var(--line); }
   .work-card { grid-template-columns: minmax(0, 1fr); min-height: 0; }
-  .work-media { aspect-ratio: 16 / 11; }
+  .work-media { aspect-ratio: 1100 / 1204; }
+  .work-media.is-cover img { top: 0; height: 100%; }
   .about-aside, .experience-art { position: static; }
   .about-mark { width: 160px; }
   .principles li, .contact-list li { grid-template-columns: 1fr; gap: 2px; }

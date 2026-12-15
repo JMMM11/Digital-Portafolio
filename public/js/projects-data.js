@@ -10,15 +10,15 @@
  *   role     Tu rol. Si lo dejas vacio (""), no se muestra.
  *   stack    Tecnologias, en el orden en que quieres que aparezcan.
  *   image    Captura en assets/images/projects/ (1280x800). Usa "" si no tienes captura.
+ *            La usa el monitor 3D del inicio.
+ *   cover    Portada vertical (1100x1204) para las tarjetas, con su version -720. Si falta, se usa image.
  *   alt      Descripcion de la captura para lectores de pantalla.
  *   demo     URL de la demo en vivo. Usa "" si no hay.
  *   repo     URL del repositorio. Usa "" si no hay.
  *   date     Fecha del proyecto (AAAA-MM-DD). Se muestra el ano en las tarjetas y la fecha en el ls de projects.html.
  *   note     Texto opcional que aparece cuando falta la demo o el repositorio.
- *   spotlight  Opcional. 1, 2, 3...: obra principal. Sale primero en el museo y en los destacados
- *              de projects.html, en ese orden,
- *              con problem (que resuelve), challenge (lo mas dificil y como se resolvio)
- *              y result (solo con un dato real; si no hay, dejalo en "").
+ *   spotlight  Opcional. 1, 2...: destacado de projects.html, en ese orden. Muestra la descripcion;
+ *              si tiene problem, challenge o result (solo con un dato real), los muestra en su lugar.
  *   es       Los mismos textos en espanol (kind, summary, role, alt, note, problem, challenge, result).
  *            Si falta alguno, se muestra el texto en ingles.
  */
@@ -32,23 +32,19 @@ window.PROJECTS = [
     role: "Front-end and back-end development",
     stack: ["React", "Vite", "Firebase", "Firestore", "Three.js", "Motion"],
     image: "assets/images/projects/kirei-technology.webp",
+    cover: "assets/images/projects/kirei-technology-cover.webp",
     alt: "Kirei Technology home page: a purple and a white Pokémon Bluetooth speaker floating over a glowing podium, with their specs and a View product button.",
     demo: "https://kirie-technology-93481.web.app/",
     repo: "https://github.com/JMMM11/KIREITECHNOLOGY",
     date: "2026-10-22",
     note: "",
     spotlight: 1,
-    problem: "A small tech shop in Panama needed to sell online without a physical store: a catalog customers can browse, a cart, and orders that reach the owner on WhatsApp, the channel his customers already use.",
-    challenge: "Running a real store on Firebase's free plan, with no Cloud Functions. All the security lives in the Firestore rules, which are tested in an emulator on every push, and each night the CI rebuilds the sitemap and a Google Shopping feed from the live catalog.",
-    result: "",
     es: {
       kind: "Tienda en línea",
       summary: "La tienda en línea de Kirei Technology, en Panamá. Vende audífonos, relojes, bocinas, accesorios y perfumes en su sección Aroma, tiene una zona Anime y agenda reparaciones de computadoras. Los pedidos se guardan en Firestore y se confirman por WhatsApp, y el dueño maneja productos, stock, precios y pedidos desde un panel de administración.",
       role: "Desarrollo front-end y back-end",
       alt: "Inicio de Kirei Technology: una bocina Bluetooth Pokémon morada y otra blanca flotando sobre un podio iluminado, con sus datos y un botón Ver producto.",
       note: "",
-      problem: "Una pequeña tienda de tecnología en Panamá necesitaba vender en línea sin local físico: un catálogo para navegar, un carrito y pedidos que le lleguen al dueño por WhatsApp, el canal que sus clientes ya usan.",
-      challenge: "Montar una tienda real en el plan gratis de Firebase, sin Cloud Functions. Toda la seguridad vive en las reglas de Firestore, que se prueban en un emulador en cada push, y cada noche el CI regenera el mapa del sitio y un feed para Google Shopping desde el catálogo en vivo.",
     }
   },
   {
@@ -60,6 +56,7 @@ window.PROJECTS = [
     role: "Front-end development",
     stack: ["React", "TypeScript", "Vite", "Three.js", "Tailwind CSS", "Motion"],
     image: "assets/images/projects/greenova.webp",
+    cover: "assets/images/projects/greenova-cover.webp",
     alt: "GREENOVA home page: the headline Donde crece el futuro over a photo of the germination chamber with seedling trays.",
     demo: "https://greenova-pps.vercel.app/es",
     repo: "https://github.com/JMMM11/GREENOVA",
@@ -82,6 +79,7 @@ window.PROJECTS = [
     role: "Front-end development",
     stack: ["HTML", "CSS", "JavaScript", "React", "TypeScript", "Tailwind CSS"],
     image: "assets/images/projects/superate-clases.webp",
+    cover: "assets/images/projects/superate-clases-cover.webp",
     alt: "Supérate Classes home page: the headline Supérate Classes over a photo of the foundation's building, with the menu Home, Classes, Resources and About.",
     demo: "https://jmmm11.github.io/Superate-Clases/pages/home.html",
     repo: "https://github.com/JMMM11/Superate-Clases",
@@ -104,12 +102,12 @@ window.PROJECTS = [
     role: "Front-end and back-end development",
     stack: ["React", "Vite", "Supabase", "PostgreSQL", "Motion"],
     image: "assets/images/projects/fluya.webp",
+    cover: "assets/images/projects/fluya-cover.webp",
     alt: "FLUYA home page: a rainy street with the headline Your community, informed in time, and a sample flood alert confirmed by three neighbors.",
     demo: "https://jmmm11.github.io/FLUYA/",
     repo: "https://github.com/JMMM11/FLUYA",
     date: "2026-10-20",
     note: "",
-    spotlight: 4,
     problem: "In Villa del Campo, Valle Dorado, Nicolás Solano and Martín Sánchez, neighbors learn too late about river floods, water cuts and closed roads, and rumors spread faster than facts.",
     challenge: "",
     result: "",
@@ -131,23 +129,19 @@ window.PROJECTS = [
     role: "Front-end and back-end development",
     stack: ["HTML", "CSS", "JavaScript", "Supabase"],
     image: "assets/images/projects/la-gran-noche.webp",
+    cover: "assets/images/projects/la-gran-noche-cover.webp",
     alt: "Opening screen of the invitation: a brick townhouse covered in wisteria behind an iron gate.",
     demo: "https://jmmm11.github.io/Adriana-Victoria-Pinzon-Jaen/",
     repo: "https://github.com/JMMM11/Adriana-Victoria-Pinzon-Jaen",
     date: "2026-10-02",
     note: "",
     spotlight: 2,
-    problem: "A quinceañera needed an invitation guests would remember, and the family needed one place to collect RSVPs and guest messages.",
-    challenge: "Keeping the guest list private on a public website. RSVPs are stored in Supabase with row level security: guests can send a confirmation, but nobody can read, edit or delete confirmations from the page, and the site only accepts the public key. The database also checks names, message lengths and guest counts.",
-    result: "", // TODO: agrega un dato real si lo tienes (por ejemplo, cuantos invitados confirmaron en linea).
     es: {
       kind: "Invitación de quinceaños",
       summary: "Una invitación digital que se vive como una historia. El invitado llega a la casa, recibe una carta de Lady Whistledown y recorre la celebración antes de confirmar su asistencia. Las confirmaciones y los mensajes se guardan en una base de datos.",
       role: "Desarrollo front-end y back-end",
       alt: "Pantalla de entrada de la invitación: una casa de ladrillo cubierta de glicinas detrás de una reja.",
       note: "",
-      problem: "Unos quinceaños necesitaban una invitación que los invitados recordaran, y la familia necesitaba un solo lugar para recibir confirmaciones y mensajes.",
-      challenge: "Mantener privada la lista de invitados en un sitio público. Las confirmaciones se guardan en Supabase con seguridad a nivel de fila: los invitados pueden enviar su confirmación, pero nadie puede leerlas, editarlas ni borrarlas desde la página, y el sitio solo acepta la clave pública. La base de datos también valida nombres, largo de los mensajes y cantidad de acompañantes.",
     }
   },
   {
@@ -159,12 +153,12 @@ window.PROJECTS = [
     role: "Front-end and back-end development",
     stack: ["HTML", "CSS", "JavaScript"],
     image: "assets/images/projects/hydronexis.webp",
+    cover: "assets/images/projects/hydronexis-cover.webp",
     alt: "Hydronexis home page: a family tending lettuce in a home hydroponic system.",
     demo: "https://jmmm11.github.io/Hydronexis/livedemo00.template-help.com/wt_prod-10492/theme/index.html",
     repo: "https://github.com/JMMM11/Hydronexis",
     date: "2026-10-08",
     note: "",
-    spotlight: 3,
     tags: ["HTML", "CSS", "JavaScript", "Python", "Flask", "Gemini API"],
     problem: "Hydronexis empowers families and communities to grow fresh, healthy food through hydroponic technology, while connecting users through a marketplace designed for local exchange and collaboration.",
     challenge: "Adding NEXIS, an assistant powered by Gemini that only answers questions about Hydronexis. It runs on a small Flask back end so the API key never reaches the browser, and its instructions tell it to say when something is not available instead of guessing.",
@@ -188,6 +182,7 @@ window.PROJECTS = [
     role: "Front-end development",
     stack: ["HTML", "CSS", "JavaScript"],
     image: "assets/images/projects/panaroots.webp",
+    cover: "assets/images/projects/panaroots-cover.webp",
     alt: "PanaRoots home page: the name over a palm-covered island in turquoise water, with a search bar for destination, starting point and experience type.",
     demo: "https://jmmm11.github.io/Panaroots/",
     repo: "https://github.com/JMMM11/Panaroots",
@@ -210,6 +205,7 @@ window.PROJECTS = [
     role: "Front-end development",
     stack: ["HTML", "CSS", "JavaScript"],
     image: "assets/images/projects/healthboost.webp",
+    cover: "assets/images/projects/healthboost-cover.webp",
     alt: "HealthBoost home page: a pilates class behind the headline Train wherever you want, whenever you want, with buttons to choose a plan and view programs.",
     demo: "https://jmmm11.github.io/HealthBoost/",
     repo: "https://github.com/JMMM11/HealthBoost",
@@ -232,6 +228,7 @@ window.PROJECTS = [
     role: "Front-end development",
     stack: ["HTML", "CSS", "JavaScript"],
     image: "assets/images/projects/foodwizz.webp",
+    cover: "assets/images/projects/foodwizz-cover.webp",
     alt: "FoodWizz home page: the headline Smarter inventory for small restaurants next to a burger with its layers floating over an orange circle.",
     demo: "https://jmmm11.github.io/Foodwizz/",
     repo: "https://github.com/JMMM11/Foodwizz",
@@ -260,6 +257,7 @@ window.PROJECTS = [
     role: "Front-end development",
     stack: ["JavaScript", "Three.js", "MediaPipe Hands"],
     image: "assets/images/projects/hands.webp",
+    cover: "assets/images/projects/hands-cover.webp",
     alt: "Hands running in the browser: the word HOLA drawn in blue particles over the camera view, with a guide of gestures along the bottom.",
     demo: "https://jmmm11.github.io/Hands/",
     repo: "https://github.com/JMMM11/Hands",
@@ -282,6 +280,7 @@ window.PROJECTS = [
     role: "Front-end development",
     stack: ["HTML", "CSS", "JavaScript"],
     image: "assets/images/projects/bajo-el-mismo-cielo.webp",
+    cover: "assets/images/projects/bajo-el-mismo-cielo-cover.webp",
     alt: "Title screen in gold lettering over a starry sky, followed by the first chapter of the letter.",
     demo: "https://jmmm11.github.io/My-life/",
     repo: "https://github.com/JMMM11/My-life",
@@ -304,6 +303,7 @@ window.PROJECTS = [
     role: "Front-end development",
     stack: ["HTML", "CSS", "JavaScript"],
     image: "assets/images/projects/rosas-amarillas.webp",
+    cover: "assets/images/projects/rosas-amarillas-cover.webp",
     alt: "Illustrated field of yellow roses with a bee and a butterfly under a bright sun.",
     demo: "https://jmmm11.github.io/Roses/",
     repo: "https://github.com/JMMM11/Roses",
@@ -326,6 +326,7 @@ window.PROJECTS = [
     role: "Front-end development",
     stack: ["HTML", "CSS", "JavaScript"],
     image: "assets/images/projects/navidad.webp",
+    cover: "assets/images/projects/navidad-cover.webp",
     alt: "A Christmas tree made of green particles with a yellow star, snowflakes and colored lights on a dark background.",
     demo: "https://jmmm11.github.io/Navidad/",
     repo: "https://github.com/JMMM11/Navidad",
