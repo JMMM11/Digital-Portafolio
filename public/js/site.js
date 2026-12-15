@@ -181,7 +181,7 @@
     card.dataset.category = project.category;
     const panel = element("div", "work-panel");
     // Los destacados de projects.html (withCase) van sin numero, tipo ni fecha.
-    if (!withCase) panel.append(element("p", "mono-label", `${String(index + 1).padStart(2, "0")} / ${project.kind}${project.date ? ` · ${project.date.slice(0, 4)}` : ""}`));
+    if (!withCase) panel.append(element("p", "mono-label", `${String(index + 1).padStart(2, "0")} / ${project.kind}`));
     const title = element("h3", "work-name");
     const url = project.demo || project.repo;
     if (url) title.append(externalLink(project.title, url, ""));
@@ -209,7 +209,7 @@
     const tile = element("article", "tile");
     tile.dataset.category = project.category;
     const body = element("div", "tile-body");
-    body.append(element("p", "mono-label", `${project.kind}${project.date ? ` · ${project.date.slice(0, 4)}` : ""}`));
+    body.append(element("p", "mono-label", project.kind));
     const title = element("h3", "tile-title");
     const url = project.demo || project.repo;
     if (url) title.append(externalLink(project.title, url, ""));
@@ -534,9 +534,6 @@
       const slug = project.title.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
       item.append(element("span", "ls-perm", project.spotlight ? "drwxr-xr-x*" : "drwxr-xr-x "));
       item.append(element("span", "ls-size", String(project.stack.length).padStart(2, " ")));
-      // Fecha como en un ls -la de verdad: "Oct 20  2026".
-      const when = project.date ? new Date(`${project.date}T12:00:00`) : null;
-      item.append(element("span", "ls-date", when ? `${when.toLocaleString("en-US", { month: "short" })} ${String(when.getDate()).padStart(2, " ")}  ${when.getFullYear()}` : ""));
       const link = element("a", "ls-name", `${slug}/`);
       link.href = project.demo || project.repo;
       link.target = "_blank";
@@ -563,11 +560,11 @@
   console.log("%c</> Jair M. Morales", "font: 600 16px ui-monospace, monospace; color: #2e5e43;");
   console.log("%cLooking at the source? It's open: https://github.com/JMMM11/Digital-Portafolio", "font: 12px ui-monospace, monospace; color: #5a6a5e;");
 
-  // Vitrina (inicio): el monitor 3D pasa las obras principales primero y despues el resto.
+  // El orden del monitor se configura en projects-data.js, independiente de spotlight.
   const showroom = document.querySelector("[data-showroom]");
   function showroomProjects() {
     const all = (window.PROJECTS ?? []).map((project) => (lang === "es" && project.es ? { ...project, ...project.es } : project));
-    return [...all.filter((p) => p.spotlight).sort((a, b) => a.spotlight - b.spotlight), ...all.filter((p) => !p.spotlight)];
+    return all.sort((a, b) => (a.monitorOrder ?? Infinity) - (b.monitorOrder ?? Infinity));
   }
   // Editor que escribe solo: un objeto con los datos de Jair. Colores como un editor de codigo.
   function typeCode() {

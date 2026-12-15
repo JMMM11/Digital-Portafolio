@@ -63,10 +63,11 @@ scripts/
 | Título y descripción para buscadores | Atributos `title` y `description` de `<Base>` en cada página. |
 | Agregar o editar un proyecto | `public/js/projects-data.js`. Copia un bloque `{ ... }`; las instrucciones están al inicio. |
 | Captura de un proyecto | `public/assets/images/projects/`: `nombre.webp` (1280x800) y `nombre-720.webp` (720 de ancho). |
-| Obras principales | Campo `spotlight` (1, 2, 3) en `projects-data.js`, con `problem`, `challenge` y `result`. Van primero en el monitor y en Projects. |
+| Obras principales | Campo `spotlight` (1, 2, 3) en `projects-data.js`, con `problem`, `challenge` y `result`. Van primero en Projects. |
 | Proyectos del inicio | Campo `featured: true` en `projects-data.js`. |
 | Colores, tipografía, espaciado | Variables de `:root` en `public/css/styles.css`. |
 | Textos en español | `public/js/i18n-es.js`. Si cambias un texto en inglés, cambia también su línea ahí; si no coincide, se queda en inglés. Los proyectos se traducen en el campo `es` de `projects-data.js`. |
+| Orden del monitor | Edita `monitorOrder` en projects-data.js. 1. Kirei Technology, 2. Sup?rate Classes, 3. FLUYA, 4. La Gran Noche. Los dem?s siguen en orden de archivo. |
 | El monitor 3D | `src/three/showroom.js` y luego `npm run build:showroom`. |
 | El editor y la terminal del inicio | `typeCode()` y `runTerminal()` en `public/js/site.js`. |
 | El CV | Reemplaza los PDF de `public/assets/cv/` con el mismo nombre. |

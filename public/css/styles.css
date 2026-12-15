@@ -360,15 +360,14 @@ html:not(.js) .nav-link[aria-current="page"] { background: var(--accent); color:
 .ls-bar span { margin-left: auto; }
 .ls-cmd { padding-inline: 18px; color: var(--sage); }
 .ls-list { padding-inline: 18px; }
-.ls-row { display: grid; grid-template-columns: auto auto auto auto minmax(0, 1fr); gap: 14px; white-space: pre; }
-.ls-perm, .ls-size, .ls-date { color: rgb(241 236 223 / 0.45); }
+.ls-row { display: grid; grid-template-columns: auto auto auto minmax(0, 1fr); gap: 14px; white-space: pre; }
+.ls-perm, .ls-size { color: rgb(241 236 223 / 0.45); }
 .ls-name { display: inline-block; padding-block: 2px; color: #e4c98f; text-decoration: none; } /* 24 px de alto para el dedo */
 .ls-name:hover { text-decoration: underline; text-underline-offset: 3px; }
 .ls-comment { overflow: hidden; text-overflow: ellipsis; color: rgb(241 236 223 / 0.45); }
 .ls-window :focus-visible { outline-color: var(--sage); }
 @media (max-width: 960px) { .page-head-split { grid-template-columns: minmax(0, 1fr); } }
-@media (max-width: 520px) { .ls-perm, .ls-date { display: none; } .ls-row { grid-template-columns: auto auto minmax(0, 1fr); } }
-@media (min-width: 521px) and (max-width: 1240px) { .ls-perm { display: none; } .ls-row { grid-template-columns: auto auto auto minmax(0, 1fr); } }
+@media (max-width: 1240px) { .ls-perm { display: none; } .ls-row { grid-template-columns: auto auto minmax(0, 1fr); } }
 /* 404: una terminal que no encuentra el archivo. */
 .terminal-404 { margin-top: 36px; padding: 20px 22px; max-width: 34rem; background: var(--deep); color: var(--on-deep); border-radius: 14px; font: 500 0.875rem/1.8 var(--font-code); }
 .t-prompt { color: var(--sage); }

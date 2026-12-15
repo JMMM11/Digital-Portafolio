@@ -9,13 +9,13 @@
  *   summary  Una o dos frases: que es y que problema resuelve.
  *   role     Tu rol. Si lo dejas vacio (""), no se muestra.
  *   stack    Tecnologias, en el orden en que quieres que aparezcan.
- *   image    Captura en assets/images/projects/ (1280x800). Usa "" si no tienes captura.
- *            La usa el monitor 3D del inicio.
+ *   image    Portada horizontal del monitor (16:9, 1600 px y variante -720.webp).
+ *   monitorOrder  Orden del monitor de inicio (1, 2, 3...). Sin numero, aparece despues en orden de archivo.
  *   cover    Portada vertical (1100x1204) para las tarjetas, con su version -720. Si falta, se usa image.
  *   alt      Descripcion de la captura para lectores de pantalla.
  *   demo     URL de la demo en vivo. Usa "" si no hay.
  *   repo     URL del repositorio. Usa "" si no hay.
- *   date     Fecha del proyecto (AAAA-MM-DD). Se muestra el ano en las tarjetas y la fecha en el ls de projects.html.
+ *   date     Fecha interna (AAAA-MM-DD). No se muestra en la web.
  *   note     Texto opcional que aparece cuando falta la demo o el repositorio.
  *   spotlight  Opcional. 1, 2...: destacado de projects.html, en ese orden. Muestra la descripcion;
  *              si tiene problem, challenge o result (solo con un dato real), los muestra en su lugar.
@@ -31,7 +31,8 @@ window.PROJECTS = [
     summary: "The online store of Kirei Technology in Panama. It sells headphones, watches, speakers, accessories and perfumes in its Aroma section, has an Anime zone and books computer repairs. Orders are saved in Firestore and confirmed over WhatsApp, and the owner runs products, stock, prices and orders from an admin panel.",
     role: "Front-end and back-end development",
     stack: ["React", "Vite", "Firebase", "Firestore", "Three.js", "Motion"],
-    image: "assets/images/projects/kirei-technology.webp",
+    monitorOrder: 1,
+    image: "assets/images/projects/kirei-technology-desktop.webp",
     cover: "assets/images/projects/kirei-technology-cover.webp",
     alt: "Kirei Technology home page: a purple and a white Pokémon Bluetooth speaker floating over a glowing podium, with their specs and a View product button.",
     demo: "https://kirie-technology-93481.web.app/",
@@ -78,7 +79,8 @@ window.PROJECTS = [
     summary: "A campus portal for students of ¡Supérate! Fundación Alberto Motta in Panama. Junior and Freshmen enter their classroom with a key, filter classes by month and topic, open the presentations, track their progress, practice in a workshop and post on a shared wall. Teachers edit texts, dates and announcements from an admin panel.",
     role: "Front-end development",
     stack: ["HTML", "CSS", "JavaScript", "React", "TypeScript", "Tailwind CSS"],
-    image: "assets/images/projects/superate-clases.webp",
+    monitorOrder: 2,
+    image: "assets/images/projects/superate-clases-desktop.webp",
     cover: "assets/images/projects/superate-clases-cover.webp",
     alt: "Supérate Classes home page: the headline Supérate Classes over a photo of the foundation's building, with the menu Home, Classes, Resources and About.",
     demo: "https://jmmm11.github.io/Superate-Clases/pages/home.html",
@@ -101,7 +103,8 @@ window.PROJECTS = [
     summary: "A collaborative alert platform for Villa del Campo, Valle Dorado, Nicolás Solano and Martín Sánchez in La Chorrera. Neighbors report river floods, water cuts, closed roads and hospital transport needs, and an alert is only shared once other neighbors confirm it, which stops rumors. It complements SINAPROC and IDAAN, it does not replace them.",
     role: "Front-end and back-end development",
     stack: ["React", "Vite", "Supabase", "PostgreSQL", "Motion"],
-    image: "assets/images/projects/fluya.webp",
+    monitorOrder: 3,
+    image: "assets/images/projects/fluya-desktop.webp",
     cover: "assets/images/projects/fluya-cover.webp",
     alt: "FLUYA home page: a rainy street with the headline Your community, informed in time, and a sample flood alert confirmed by three neighbors.",
     demo: "https://jmmm11.github.io/FLUYA/",
@@ -128,7 +131,8 @@ window.PROJECTS = [
     summary: "A digital invitation that plays like a story. Guests walk up to the house, receive a letter from Lady Whistledown and tour the celebration before confirming attendance. RSVPs and guest messages are saved to a database.",
     role: "Front-end and back-end development",
     stack: ["HTML", "CSS", "JavaScript", "Supabase"],
-    image: "assets/images/projects/la-gran-noche.webp",
+    monitorOrder: 4,
+    image: "assets/images/projects/la-gran-noche-desktop.webp",
     cover: "assets/images/projects/la-gran-noche-cover.webp",
     alt: "Opening screen of the invitation: a brick townhouse covered in wisteria behind an iron gate.",
     demo: "https://jmmm11.github.io/Adriana-Victoria-Pinzon-Jaen/",
